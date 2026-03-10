@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termination Compliance Navigator | Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        .input-group { @apply mb-4; }
+        .label-text { @apply block text-sm font-semibold text-slate-700 mb-1; }
+        .input-field { @apply w-full border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all; }
+        .card { @apply bg-white border border-slate-200 rounded-xl shadow-sm p-6 mb-6; }
+        .btn-primary { @apply bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-all flex items-center justify-center gap-2; }
+        .btn-secondary { @apply bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold py-3 px-6 rounded-lg transition-all; }
+        .badge { @apply px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-20">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 text-indigo-600">
+                <i data-lucide="shield-check" class="w-8 h-8"></i>
+                <h1 class="text-xl font-bold tracking-tight text-slate-800">ComplianceNavigator <span class="text-indigo-600">Pro</span></h1>
+            </div>
+            <div id="step-indicator" class="text-sm font-medium text-slate-500 uppercase tracking-widest">Step 1 of 8</div>
+        </div>
+        <div class="w-full bg-slate-100 h-1">
+            <div id="progress-bar" class="bg-indigo-600 h-1 transition-all duration-500" style="width: 12.5%"></div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-6 mt-10">
+
+        <section id="step1" class="step-content active">
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="user"></i> Employee Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label class="label-text">Employee Name</label>
+                        <input type="text" id="empName" class="input-field" placeholder="Full Name">
+                    </div>
+                    <div class="input-group">
+                        <label class="label-text">Position / Role</label>
+                        <input type="text" id="empPosition" class="input-field" placeholder="e.g. Senior Manager">
+                    </div>
+                    <div class="input-group">
+                        <label class="label-text">Length of Employment (Years)</label>
+                        <input type="number" id="empYears" class="input-field" placeholder="0">
+                    </div>
+                    <div class="input-group">
+                        <label class="label-text">Employment Type</label>
+                        <select id="empType" class="input-field">
+                            <option value="Full time">Full time</option>
+                            <option value="Part time">Part time</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="label-text">Pay Frequency</label>
+                        <select id="empPay" class="input-field">
+                            <option value="Weekly">Weekly</option>
+                            <option value="Bi-weekly">Bi-weekly</option>
+                            <option value="Monthly">Monthly</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="label-text">Industry Type</label>
+                        <input type="text" id="empIndustry" class="input-field" placeholder="e.g. Tech, Retail">
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end"><button onclick="goToStep(2)" class="btn-primary">Continue <i data-lucide="arrow-right"></i></button></div>
+        </section>
+
+        <section id="step2" class="step-content">
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-2 flex items-center gap-2"><i data-lucide="briefcase"></i> Worker Classification</h2>
+                <p class="text-slate-500 mb-6 text-sm">Determine if the worker is an Employee or Contractor. Classification impacts termination obligations.</p>
+                
+                <div class="space-y-6">
+                    <div class="border-b pb-4">
+                        <label class="label-text">Who provides tools and equipment?</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tools" value="employer" checked> Employer</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="tools" value="worker"> Worker</label>
+                        </div>
+                    </div>
+                    <div class="border-b pb-4">
+                        <label class="label-text">Method of payment:</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="payment" value="wage" checked> Salary/Hourly</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="payment" value="project"> Project-based</label>
+                        </div>
+                    </div>
+                    <div class="border-b pb-4">
+                        <label class="label-text">Does the worker receive benefits?</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="benefits" value="yes" checked> Yes</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="benefits" value="no"> No</label>
+                        </div>
+                    </div>
+                    <div class="border-b pb-4">
+                        <label class="label-text">Level of supervision:</label>
+                        <select id="supervision" class="input-field mt-2">
+                            <option value="high">High Supervision</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="independent">Independent / Self-Directed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="label-text">Integrated into company operations?</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="integrated" value="yes" checked> Yes</label>
+                            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="integrated" value="no"> No</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between">
+                <button onclick="goToStep(1)" class="btn-secondary">Back</button>
+                <button onclick="goToStep(3)" class="btn-primary">Next: Reason Analysis <i data-lucide="arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="step3" class="step-content">
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="alert-circle"></i> Reason for Termination</h2>
+                <div class="input-group">
+                    <label class="label-text text-lg">Primary Grounds</label>
+                    <select id="termReason" class="input-field py-3 text-lg" onchange="showReasonExplanations()">
+                        <option value="">-- Select Reason --</option>
+                        <option value="Performance">Performance Issues</option>
+                        <option value="Misconduct">Misconduct</option>
+                        <option value="Insubordination">Insubordination</option>
+                        <option value="Incompetence">Incompetence</option>
+                        <option value="Redundancy">Restructuring / Redundancy</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="reasonHelp" class="mt-6 p-4 bg-blue-50 border border-blue-100 rounded-lg text-blue-800 text-sm hidden">
+                    </div>
+            </div>
+            <div class="flex justify-between">
+                <button onclick="goToStep(2)" class="btn-secondary">Back</button>
+                <button onclick="goToStep(4)" class="btn-primary">Next: Discipline <i data-lucide="arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="step4" class="step-content">
+            <div class="card mb-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="list-checks"></i> Progressive Discipline</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-3 hover:bg-slate-50 rounded">
+                        <span>Has received written warnings?</span>
+                        <select id="c1" class="border rounded p-1"><option value="yes">Yes</option><option value="no">No</option></select>
+                    </div>
+                    <div class="flex justify-between items-center p-3 hover:bg-slate-50 rounded">
+                        <span>Given opportunity to improve?</span>
+                        <select id="c2" class="border rounded p-1"><option value="yes">Yes</option><option value="no">No</option></select>
+                    </div>
+                    <div class="flex justify-between items-center p-3 hover:bg-slate-50 rounded">
+                        <span>Adequate training provided?</span>
+                        <select id="c3" class="border rounded p-1"><option value="yes">Yes</option><option value="no">No</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i data-lucide="file-text"></i> Documentation Check</h2>
+                <p class="text-sm text-slate-500 mb-4">Check all available items:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <label class="flex items-center gap-2 bg-slate-50 p-3 rounded cursor-pointer"><input type="checkbox" class="doc-check" value="Written Warnings"> Written Warnings</label>
+                    <label class="flex items-center gap-2 bg-slate-50 p-3 rounded cursor-pointer"><input type="checkbox" class="doc-check" value="Performance Reviews"> Performance Reviews</label>
+                    <label class="flex items-center gap-2 bg-slate-50 p-3 rounded cursor-pointer"><input type="checkbox" class="doc-check" value="Incident Reports"> Incident Reports</label>
+                    <label class="flex items-center gap-2 bg-slate-50 p-3 rounded cursor-pointer"><input type="checkbox" class="doc-check" value="HR Investigation Records"> HR Investigations</label>
+                    <label class="flex items-center gap-2 bg-slate-50 p-3 rounded cursor-pointer"><input type="checkbox" class="doc-check" value="Supervisor Notes"> Supervisor Notes</label>
+                </div>
+            </div>
+
+            <div class="flex justify-between">
+                <button onclick="goToStep(3)" class="btn-secondary">Back</button>
+                <button onclick="goToStep(5)" class="btn-primary">Next: Notice <i data-lucide="arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="step5" class="step-content">
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i data-lucide="clock"></i> Notice & Severance</h2>
+                <div class="input-group">
+                    <label class="label-text">Was notice provided?</label>
+                    <div class="space-y-3 mt-3">
+                        <label class="flex items-center p-4 border rounded hover:bg-slate-50 cursor-pointer">
+                            <input type="radio" name="notice" value="Working" class="w-4 h-4">
+                            <div class="ml-3">
+                                <p class="font-bold">Working Notice</p>
+                                <p class="text-xs text-slate-500">Employee works through to the termination date.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-4 border rounded hover:bg-slate-50 cursor-pointer">
+                            <input type="radio" name="notice" value="Pay" class="w-4 h-4">
+                            <div class="ml-3">
+                                <p class="font-bold">Payment in Lieu</p>
+                                <p class="text-xs text-slate-500">Employment ends immediately with a lump sum payment.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center p-4 border rounded hover:bg-slate-50 cursor-pointer">
+                            <input type="radio" name="notice" value="None" checked class="w-4 h-4">
+                            <div class="ml-3">
+                                <p class="font-bold">No Notice Provided</p>
+                                <p class="text-xs text-slate-500">Often associated with "Just Cause" dismissal.</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between">
+                <button onclick="goToStep(4)" class="btn-secondary">Back</button>
+                <button onclick="goToStep(6)" class="btn-primary">Risk Analysis <i data-lucide="arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="step6" class="step-content">
+            <div class="card">
+                <h2 class="text-2xl font-bold mb-4">Factors Affecting Notice</h2>
+                <p class="text-sm text-slate-500 mb-6">These common law factors determine the "reasonable" period of notice required.</p>
+                <div id="noticeFactorList" class="space-y-4">
+                    </div>
+            </div>
+
+            <div class="card bg-amber-50 border-amber-200">
+                <h3 class="font-bold text-amber-800 flex items-center gap-2 mb-2"><i data-lucide="alert-triangle" class="w-5 h-5"></i> Constructive Dismissal Warning</h3>
+                <p class="text-sm text-amber-700">Major changes like demotions, significant pay cuts, or major role changes may be viewed as dismissal by the courts, even if the employee isn't fired.</p>
+            </div>
+
+            <div class="flex justify-between mt-6">
+                <button onclick="goToStep(5)" class="btn-secondary">Back</button>
+                <button onclick="generateReport()" class="btn-primary bg-green-600 hover:bg-green-700">Generate Final Report <i data-lucide="clipboard-list"></i></button>
+            </div>
+        </section>
+
+        <section id="step7" class="step-content">
+            <div id="reportArea" class="space-y-6">
+                </div>
+            
+            <div class="mt-8 flex gap-4 no-print">
+                <button onclick="window.print()" class="btn-primary w-full"><i data-lucide="printer"></i> Print Report</button>
+                <button onclick="location.reload()" class="btn-secondary w-full">Start New Analysis</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-3xl mx-auto px-6 mt-12 text-center text-slate-400 text-xs italic">
+        <p>Disclaimer: This tool is intended for educational and compliance awareness purposes only and does not constitute legal advice. Employment laws vary significantly by jurisdiction.</p>
+    </footer>
+
+    <script>
+        // NAVIGATION LOGIC
+        function goToStep(num) {
+            document.querySelectorAll('.step-content').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${num}`).classList.add('active');
+            
+            // UI Updates
+            const totalSteps = 8;
+            document.getElementById('step-indicator').innerText = `Step ${num} of 8`;
+            document.getElementById('progress-bar').style.width = `${(num / totalSteps) * 100}%`;
+            window.scrollTo(0,0);
+
+            if (num === 6) updateNoticeFactors();
+        }
+
+        function showReasonExplanations() {
+            const reason = document.getElementById('termReason').value;
+            const box = document.getElementById('reasonHelp');
+            box.classList.remove('hidden');
+
+            const text = {
+                "Misconduct": "Misconduct can include criminal behaviour, bad conduct affecting workplace reputation, or actions causing financial harm.",
+                "Insubordination": "Insubordination involves wilfully disobeying reasonable and lawful instructions from supervisors.",
+                "Incompetence": "Incompetence may occur when an employee lacks the skills required despite reasonable opportunity to perform.",
+                "Performance": "Requires documentation of performance gaps and evidence of prior feedback.",
+                "Redundancy": "Usually requires statutory severance or specific notice depending on jurisdiction.",
+                "Other": "Ensure the reason is not discriminatory (Age, Race, Gender, etc.)."
+            };
+            box.innerText = text[reason] || "Please select a reason to see details.";
+        }
+
+        function updateNoticeFactors() {
+            const years = document.getElementById('empYears').value || 0;
+            const container = document.getElementById('noticeFactorList');
+            container.innerHTML = `
+                <div class="p-3 bg-slate-50 rounded border-l-4 border-slate-400">
+                    <strong class="block">Duration of Employment (${years} yrs)</strong>
+                    <span class="text-sm text-slate-600">${years > 5 ? 'Longer employment duration significantly increases reasonable notice expectations.' : 'Short tenure usually correlates with shorter notice requirements.'}</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded border-l-4 border-slate-400">
+                    <strong class="block">Level of Position</strong>
+                    <span class="text-sm text-slate-600">Specialized or high-level management roles typically command higher notice periods.</span>
+                </div>
+                <div class="p-3 bg-slate-50 rounded border-l-4 border-slate-400">
+                    <strong class="block">Trade Practice</strong>
+                    <span class="text-sm text-slate-600">Standard industry practices in ${document.getElementById('empIndustry').value || 'your sector'} will be considered by courts.</span>
+                </div>
+            `;
+        }
+
+        function generateReport() {
+            const name = document.getElementById('empName').value || "Unnamed Employee";
+            const pos = document.getElementById('empPosition').value || "Not Specified";
+            const reason = document.getElementById('termReason').value;
+            
+            // Classification Logic
+            const supervision = document.getElementById('supervision').value;
+            const benefits = document.querySelector('input[name="benefits"]:checked').value;
+            let classification = "Likely Employee";
+            if(supervision === "independent" && benefits === "no") classification = "Likely Independent Contractor";
+
+            // Risk Calculation
+            const c1 = document.getElementById('c1').value; // Warnings
+            const c2 = document.getElementById('c2').value; // Opp to improve
+            const notice = document.querySelector('input[name="notice"]:checked').value;
+            const docsChecked = document.querySelectorAll('.doc-check:checked').length;
+
+            let risk = "LOW RISK";
+            let riskColor = "text-green-600 bg-green-100 border-green-200";
+            let riskReason = "Documentation and progressive discipline steps appear sufficient.";
+
+            if (c1 === 'no' || c2 === 'no' || notice === 'None' || docsChecked < 2) {
+                risk = "MODERATE RISK";
+                riskColor = "text-amber-600 bg-amber-100 border-amber-200";
+                riskReason = "Missing progressive discipline steps or notice could lead to challenges.";
+            }
+
+            if ((c1 === 'no' && c2 === 'no' && notice === 'None') || (reason === 'Performance' && c1 === 'no')) {
+                risk = "HIGH RISK";
+                riskColor = "text-red-600 bg-red-100 border-red-200";
+                riskReason = "Failure to provide notice or documentation for performance-based dismissal is a high wrongful dismissal risk.";
+            }
+
+            // HTML Generation
+            const reportArea = document.getElementById('reportArea');
+            reportArea.innerHTML = `
+                <div class="text-center py-6 border-b">
+                    <h2 class="text-3xl font-extrabold text-slate-800">Compliance Risk Report</h2>
+                    <p class="text-slate-500">Subject: ${name} | ${pos}</p>
+                </div>
+
+                <div class="p-6 border rounded-xl text-center ${riskColor}">
+                    <p class="text-sm font-bold uppercase tracking-widest mb-1">Calculated Exposure</p>
+                    <h3 class="text-4xl font-black">${risk}</h3>
+                    <p class="mt-2 font-medium">${riskReason}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="card bg-white">
+                        <h4 class="font-bold border-b pb-2 mb-3">Classification Summary</h4>
+                        <p class="text-sm">Status: <strong>${classification}</strong></p>
+                        <p class="text-xs mt-2 text-slate-500 italic">Classification affects whether statutory notice or common law applies.</p>
+                    </div>
+                    <div class="card bg-white">
+                        <h4 class="font-bold border-b pb-2 mb-3">Termination Context</h4>
+                        <p class="text-sm">Reason: <strong>${reason}</strong></p>
+                        <p class="text-sm">Notice: <strong>${notice}</strong></p>
+                    </div>
+                </div>
+
+                <div class="card bg-white">
+                    <h4 class="font-bold border-b pb-2 mb-3">Potential Legal Exposure</h4>
+                    <ul class="text-sm space-y-2 list-disc ml-5">
+                        <li><strong>Common Law:</strong> Potential for "Reasonable Notice" damages based on years of service.</li>
+                        <li><strong>Statutory Minimums:</strong> Mandatory notice/pay required by local labor codes.</li>
+                        <li><strong>Punitive Damages:</strong> Risk exists if termination is deemed "bad faith" or malicious.</li>
+                        <li><strong>Mitigation:</strong> Employee is required to seek other work to minimize their loss.</li>
+                    </ul>
+                </div>
+
+                <div class="card bg-indigo-900 text-white">
+                    <h4 class="font-bold border-b border-indigo-700 pb-2 mb-3">Recommended Next Steps</h4>
+                    <ul class="text-sm space-y-3">
+                        <li class="flex gap-2 items-start"><i data-lucide="check-square" class="w-4 h-4 mt-1"></i> Review the signed employment contract for termination clauses.</li>
+                        <li class="flex gap-2 items-start"><i data-lucide="check-square" class="w-4 h-4 mt-1"></i> Consult with HR or Legal Counsel to verify the specific notice period.</li>
+                        <li class="flex gap-2 items-start"><i data-lucide="check-square" class="w-4 h-4 mt-1"></i> Ensure all documented warnings are signed and filed in HR records.</li>
+                        <li class="flex gap-2 items-start"><i data-lucide="check-square" class="w-4 h-4 mt-1"></i> Prepare a formal termination letter clearly stating the terms.</li>
+                    </ul>
+                </div>
+            `;
+
+            lucide.createIcons();
+            goToStep(7);
+        }
+
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
